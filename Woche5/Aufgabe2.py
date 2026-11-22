@@ -4,14 +4,14 @@ CITIES = ["Basel", "Bern", "Zürich"]
 DAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 
 
-## A - Matrix mit Zufallswerten füllen
+## A
 def fill_random(matrix):
     for row in range(3):          # 3 Städte
         for col in range(7):      # 7 Tage
             matrix[row][col] = round(random.uniform(-10, 35), 1)
 
 
-## B - Durchschnitt einer Stadt
+## B
 def average(matrix, city):
     total = 0
     for temp in matrix[city]:
@@ -19,18 +19,18 @@ def average(matrix, city):
     return round(total / 7, 1)
 
 
-## C - Maximum einer Stadt
+## C
 def maximum(matrix, city):
-    highest = matrix[city][0]     # mit dem ersten Tag anfangen
+    highest = matrix[city][0]
     for temp in matrix[city]:
         if temp > highest:
             highest = temp
     return highest
 
 
-## D - Matrix als Tabelle ausgeben
+## D
 def print_matrix(matrix):
-    # Kopfzeile mit den Wochentagen
+    # Kopfzeile
     print(f"{'':8}", end="")
     for day in DAYS:
         print(f"{day:>7}", end="")
@@ -44,7 +44,7 @@ def print_matrix(matrix):
         print()
 
 
-## Zusatz - wärmster Tag über alle Städte gemittelt
+## Zusatz
 def warmest_day(matrix):
     best_day = 0
     best_average = -100
